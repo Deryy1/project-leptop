@@ -1,0 +1,352 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#logo-leptop {
+    font-size: 30px;
+    font-weight: bold;
+    color: black;
+}
+
+.container-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: greenyellow;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.container-2 {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.nav-toggle-label {
+    display: none;
+    cursor: pointer;
+}
+
+.nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 2px solid black;
+    outline-offset: 3px;
+}
+
+.hamburger-icon,
+.hamburger-icon::before,
+.hamburger-icon::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: black;
+    transition: transform 0.35s ease, top 0.35s ease, background-color 0.35s ease;
+}
+
+.hamburger-icon {
+    position: relative;
+}
+
+.hamburger-icon::before,
+.hamburger-icon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+}
+
+.hamburger-icon::before {
+    top: -7px;
+}
+
+.hamburger-icon::after {
+    top: 7px;
+}
+
+.navbar-leptop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+}
+
+.navbar-leptop {
+    list-style: none;
+}
+
+.navbar-leptop li {
+    color: white;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.navbar-leptop a {
+    font-size: 20px;
+    text-decoration: none;
+    color: black;
+    transition: 0.5s;
+    padding: 15px;
+}
+
+.navbar-leptop a:hover {
+    color: blue;
+}
+
+#nama-leptop {
+    font-size: 30px;
+    font-weight: bold;
+    color: black;
+    margin-right: 30px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#deskripsi-leptop-awal {
+    font-size: 15px;
+    color: black;
+    line-height: 20px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#deskripsi-leptop-kedua {
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    margin-top: 6px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.container-3 {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px clamp(16px, 4vw, 48px);
+}
+
+.product-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: 420px;
+}
+
+.product-copy {
+    flex: 1;
+    max-width: 520px;
+    min-width: 0;
+}
+
+#btn-1 {
+    background-color: greenyellow;
+    color: black;
+    border: 1px solid black;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.5s;
+    margin-top: 24px;
+    margin-left: 0;
+}
+
+#btn-1:hover {
+    background-color: silver;
+}
+
+#leptop-image {
+    display: block;
+    flex: 0 1 460px;
+    width: 45%;
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+@media (max-width: 900px) {
+    .product-hero {
+        gap: 32px;
+    }
+
+    .container-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .container-1 {
+        padding: 10px 16px;
+    }
+
+    .nav-toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+    }
+
+    .navbar-leptop {
+        display: flex;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 180px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px;
+        background-color: greenyellow;
+        border: 1px solid black;
+        border-radius: 6px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    .nav-toggle:checked ~ .navbar-leptop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition-delay: 0s;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger-icon {
+        background-color: transparent;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger-icon::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger-icon::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+
+    .navbar-leptop a {
+        display: block;
+        padding: 12px;
+    }
+
+    .container-3 {
+        padding: 32px 16px;
+    }
+
+    .product-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+        min-height: 0;
+    }
+
+    .product-copy {
+        max-width: none;
+        width: 100%;
+    }
+
+    #leptop-image {
+        width: 100%;
+        max-width: 460px;
+        max-height: 360px;
+        flex-basis: auto;
+        align-self: center;
+    }
+
+    .container-4 {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+    }
+}
+
+#keunggulan-produk{
+    font-size: 30px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    color: black;
+    text-align: center;
+}
+
+.icon {
+    font-size: 25px;
+    color: greenyellow;
+    font-weight: bold;
+}
+
+.text-box {
+    font-size: 28px;
+    color: black;
+    font-weight: bold;
+}
+
+.deskripsi-box {
+    font-size: 20px;
+}
+
+.container-4 {
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.box-kotak {
+    min-height: 132px;
+    padding: 24px;
+    border: 1px solid #d1d1d1;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.box-kotak .icon {
+    margin-bottom: 4px;
+}
+
+.box-kotak .deskripsi-box {
+    margin-top: 16px;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    background-color: greenyellow;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    margin: 0;
+    margin-top: 45px;
+    padding: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hamburger-icon,
+    .hamburger-icon::before,
+    .hamburger-icon::after,
+    .navbar-leptop {
+        transition-duration: 0.01ms;
+    }
+}
+
+@media (max-width: 700px) {
+    .container-4 {
+        grid-template-columns: 1fr;
+    }
+}
